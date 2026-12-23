@@ -69,7 +69,7 @@ private:
 	std::unique_ptr<idian::Utils> utils;
 
 	OBSWeakSource weakSource_;
-	const char *uuid;
+	QString uuid;
 	std::vector<OBSSignal> obsSignals;
 	obs_monitoring_type obsMonitoringType;
 	bool obsMuted;

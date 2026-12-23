@@ -1,5 +1,9 @@
 # 12트랙 확장 검증 결과
 
+## 2026-12-23: 원본 수정 2차 선별 이후 미확인
+
+[2026-12-23 Windows 검증](windows-validation-results.md)에서 반영한 원본 커밋 27개는 Linux에서 다시 빌드하거나 검사하지 않았다. `libobs-opengl/gl-texture2d.c`의 크기 계산(`7d117537d`)과 `frontend/obs-main.cpp`의 `SA_RESTART`(`6b4b0866d`)는 Linux에서만 컴파일되는 변경이다. 아래 기록은 그 이전 코드에 대한 결과다.
+
 ## 2026-11-07: 원본 안정성 수정 이후 확인
 
 [선별한 안정성 수정](../superpowers/plans/2026-11-07-upstream-stability.md)을 Ubuntu 24.04 Docker 환경에서 전체 빌드·별도 설치하고 Xvfb CTest **5/5**를 통과했다. ALSA 모듈도 빌드됐다. 기존 `ubuntu` preset과 `ENABLE_BROWSER=OFF`, `ENABLE_AUDIO_TRACK_TESTS=ON`, `ENABLE_TEST_INPUT=ON`을 사용했으며 폴더·플러그인 로딩 구조와 의존성 버전 정책은 바꾸지 않았다.

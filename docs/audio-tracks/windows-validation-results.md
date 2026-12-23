@@ -1,5 +1,40 @@
 # Windows 검증 결과
 
+## 2026-12-23: 2차 선별 반영 포터블 ZIP
+
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\build-portable.ps1 -Parallel 4`로 배포용 전체 빌드·설치·패키징을 완료했다. CMake 4.4.3 경로를 명시했으며 `ENABLE_AUDIO_TRACK_TESTS=OFF`, `ENABLE_TEST_INPUT=OFF`를 확인했다.
+
+- ZIP: `artifacts/obs-studio-32.2.2-dodeca-windows-x64-portable-20261223-203627-172.zip` — **178,452,973 bytes**, **2,066개 파일**.
+- SHA-256: `4a28b840c7550065fc3383d3dc0490e81fec4a3fd8e7248a0efdd58681959b3a`. 같은 이름의 `.zip.sha256` 파일과 일치한다.
+- 빌드 스크립트의 설치 파일·ZIP 내부 SHA-256 비교와 `obs64.exe --portable --version` 실행, 별도 CRC 검사: 통과.
+- `bin/`, `data/`, `obs-plugins/`, `portable_mode.txt`, `Start-OBS.bat` 배치를 유지하고 설정·PDB·test-input·updater는 제외했다.
+
+배포본 소스 해시는 아래 2차 선별 검사 때와 같다. ZIP을 따로 풀어 실행하거나 GUI·녹화 검사를 반복하지는 않았다. [요약 JSON](windows-validation-summary.json)의 `upstream_backports_20261223_portable`과 `build_windows_validation/2026-12-23/portable/`에 증거를 기록했다. ZIP은 Git에 포함하지 않는다.
+
+## 2026-12-23: 원본 수정 2차 선별 반영
+
+`8dfc2fc0b`에서 원본 `master`(`8057a2e64`, 2026-12-18)까지의 커밋을 검토해 결함 수정 27개를 반영했다. 32.2.2-dodeca 버전, 12트랙, 포터블 구조, 업데이트 비활성화, 의존성·서브모듈·배포 스크립트는 유지했다.
+
+| 영역 | 원본 커밋 |
+| --- | --- |
+| D3D11 정점 버퍼 댕글링 포인터와 그리기 전 버퍼 지정 | `07500e2e8`, `b7ff6cc06` |
+| 텍스처·이미지 크기 계산의 정수 오버플로 | `a5db164a7`, `7d117537d`, `a19dd6181` |
+| 가상 카메라 DLL 언로드·플레이스홀더 초기화 경합 | `9533698f7`, `427c6e5f0` |
+| DirectShow 종료 시 멈춤, 속성 새로 고침 중 대화 상자 | `85d055175`, `24db22cfd` |
+| 복제한 그룹 이름(이전 `8126df7cd` 반영분의 회귀), bool 목록 속성 반환값 | `717cfa8b7`, `1a44b7f40` |
+| 표지 그림이 있는 미디어의 모니터링 무음, WGC 60fps 상한, 분리된 디스플레이, WPF 창 식별 | `6b6581018`, `76dd59e50`, `aa9231ad9`, `2054086e1` |
+| NVENC 잘못된 GPU 번호, FLV 프레임률, BPM `sprintf` | `8c4deaf1e`, `2c85e9212`, `c7d09b945` |
+| 프런트엔드: 볼륨 컨트롤 UUID 소유권, 폴더 경로 확인, 크기 없는 항목 배율, T-bar API, 프로젝터 빈 화면, 반복 로그, YouTube 자동 종료, 믹서 메뉴 부모, POSIX 신호 `SA_RESTART` | `b14c153c5`, `2caf763bd`, `069b13f5a`, `441bbe0b5`, `e8dbf7b54`, `fc2bce5e9`, `48287d3d6`, `107ddab65`, `6b4b0866d` |
+
+`b14c153c5`와 `441bbe0b5`는 포크의 모니터링 타입 실행 취소와 문자열 기반 `invokeMethod` 형태에 맞춰 충돌을 정리했다. 나머지는 원본 그대로다. 검토 후 제외한 커밋과 이유는 [요약 JSON](windows-validation-summary.json)의 `upstream_backports_20261223.reviewed_and_excluded`에 있다. `9f5d1ccff`는 비공개 장면에 해제되지 않는 canvas 약참조를 남기므로 반영하지 않았다.
+
+- Windows 전체 RelWithDebInfo 빌드·`build_x64/install_backports_20261223` 설치·포터블 버전 조회: 종료 코드 0.
+- CTest **5/5**, Python **4/4**, clang-format **22.1.3**, `git diff --check`: 통과. `upstream-groups`에 공개 복제본의 그룹 이름 검사를 추가했다. 수정 전 코드에서의 실패는 재현하지 않았다.
+- 새 포터블 설정과 `127.0.0.1:14575` 시험 서버로 MKV 녹화 1개·리플레이 2개, Hybrid MP4 분할 파일 2개를 생성했다. **5개 파일 모두 12트랙의 디코딩·이름·시험음 분리·동기 검사를 통과**했고 OBS는 두 번 모두 종료 코드 0으로 끝났다. 로그의 메모리 누수 수는 2026-11-07과 같은 2개다.
+- 엄격한 패킷 연속성은 **3/5 파일**에서 통과했다. 리플레이 두 파일은 1번 트랙만 끝 패킷이 하나 많았다(233/232, 234/233). 2026-11-07에 기록한 기존 리플레이 저장 경계 제한과 같은 형태다.
+
+Hybrid MOV, 프로필 전환, 프로젝터 시작, 가상 카메라 클라이언트, DirectShow 대화 상자, NVENC GPU 번호 오류, 60fps 초과 WGC, 분리된 디스플레이, 4GiB급 텍스처 경로는 실행하지 않았다. Linux·macOS 빌드도 하지 않았다. 명령·종료 코드·코드 해시는 요약 JSON의 같은 항목, 원시 로그와 시험 파일은 `build_windows_validation/2026-12-23/upstream-backports/`에 있다.
+
 ## 2026-11-07: 안정성 수정 포터블 ZIP
 
 `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-portable.ps1 -Parallel 2`로 배포용 전체 빌드·설치·패키징을 완료했다. CMake 4.4.3 경로를 명시했으며 `ENABLE_AUDIO_TRACK_TESTS=OFF`, `ENABLE_TEST_INPUT=OFF`를 확인했다.
