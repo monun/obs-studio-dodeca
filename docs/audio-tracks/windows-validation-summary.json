@@ -2896,5 +2896,306 @@
       "The previously documented replay packet boundary and Hybrid MOV frame-count observations remain."
     ],
     "extracted_content_matches_zip": true
+  },
+  "upstream_backports_20261223": {
+    "date": "2026-12-23",
+    "base_commit": "8dfc2fc0b21f3930aa6ebb16f4ba77926b3e086c",
+    "upstream_head_reviewed": "8057a2e642bd3700d3ace9dce987e12d3c99b0b8",
+    "selected_upstream_commits": [
+      "48287d3d67aa4f776b852fcbc354f62e6a724659",
+      "e8dbf7b5490293170d2523c66454cf94ddfdbc61",
+      "07500e2e821771e53a0a30aa63547a882113b32d",
+      "b7ff6cc0624ab50885a3d0a3c25bd6fd8c7276ca",
+      "85d0551752890ce5d8152d686ff12de794e31f1d",
+      "fc2bce5e95a84711b969962f6a2116d1b58bad89",
+      "9533698f747c16de709703937651d8094d21f31d",
+      "24db22cfdfc2e90ff5f6434e2dbaabe4c7568ca5",
+      "427c6e5f05a52bc63510e225e5191fe651a13120",
+      "717cfa8b7e633853cd21ad2cc656185b3b4255bb",
+      "1a44b7f40140ec202da2658ba74068da8adb5a7e",
+      "6b4b0866d9856275cfdf4887315f33d31a13e2a1",
+      "76dd59e50a2c5e57e6f88b5ff4062be5e05d0370",
+      "6b658101861d406e6e5c0e2d3c99fa094a0bfde4",
+      "b14c153c57f0eb40619ab6a71306bfa3307e5564",
+      "2caf763bd500a72506a9be98c6cd383acec1a4f7",
+      "069b13f5a7b54323ae0ab876a655c88cf5b89f74",
+      "8c4deaf1ea7310870ab1d895b7ea45c7b3076cde",
+      "2c85e9212c713b56d2aaff2817595beb55c60c41",
+      "441bbe0b53fa657cd3716edcd10793359b6fc86b",
+      "107ddab658fb2728d852af9bf5882b6b9ce397c8",
+      "2054086e18100d8b778cb74c9c6402e59fd42fa4",
+      "c7d09b945cc7dd2d7484a806ee3868b22cb9ab73",
+      "a5db164a71dd393d026c43e135eba46273c0e9b8",
+      "7d117537db39bc35c44caa70d83ee28bfce16bef",
+      "a19dd61816b04cb46ac263f5aad13c112ee1c23f",
+      "aa9231ad9acd4e64e843171b00c91f4e3826a306"
+    ],
+    "upstream_adjustments": [
+      "b14c153c5: kept the fork's obs_monitoring_type undo action while converting the uuid owner to QString.",
+      "441bbe0b5: kept the fork's string-based QMetaObject::invokeMethod form, now targeting SetTbarPosition."
+    ],
+    "reviewed_and_excluded": {
+      "9f5d1ccff": "Private scenes would hold a weak canvas reference that no destroy path releases; only non-main canvases benefit.",
+      "9e0f5cf1a": "Fixes a regression from f89ad4bee, which this fork never applied.",
+      "991c3b19f, 4f1de40b9": "shared/qt/obs-spinbox does not exist in this fork.",
+      "ab5c0b911": "Reverted upstream by 4a733ba46.",
+      "995741f0e": "Replaces an inequality with a match helper without negation; crash-log upload is not a fork priority.",
+      "40d67805e, a3e9e4995, f6cdbc2d1": "macOS only; cannot be compiled or verified here.",
+      "e0cb0c2e4, 671e96105, aa15e99ff": "Behaviour changes rather than defect fixes; deferred."
+    },
+    "source_sha256": {
+      "frontend/OBSStudioAPI.cpp": "87993ef848169837ae3536c08589d5a24ea4fe10b5c0ab8df26af5a3fe74ff4c",
+      "frontend/components/VolumeControl.cpp": "5e52eed475927169357d2b020aa01ec16a40f7fb541ba6e111e64ce57b050eb4",
+      "frontend/components/VolumeControl.hpp": "5370cd86f41ce458ea08d81700511f83bb08dc06268b0ed379ab6d2f41376888",
+      "frontend/dialogs/OBSLogViewer.cpp": "dfed3af999513e4786821ff5c0cd97ebae7d1abd2baee04146f83d97d262eb03",
+      "frontend/dialogs/OBSYoutubeActions.cpp": "bdef3b1912822376a68e76a05a26d78c4cf151ce7f8153e61099570b220e881f",
+      "frontend/obs-main.cpp": "4e3701f5bfca96098959239c15ae0b6878645d57e253d5e1e8291d7e6bea84cc",
+      "frontend/utility/display-helpers.hpp": "79d55a534855b2f9efc6321fdf69c6c32e8323017b688d18285bb34b1732aa48",
+      "frontend/widgets/AudioMixer.cpp": "52937e794f09c5acbe3623450213da0a1edb9ef83758d586b4e37d916c7591fb",
+      "frontend/widgets/OBSBasic.hpp": "04c12000d7fe697af389d6f91b3d37648804b8ba077b5a0d83096cc8f0dc3f68",
+      "frontend/widgets/OBSBasicPreview.cpp": "d8f36ec2d0725a4d47ab03c3439bb7d7581a2ff416557ea64fac67bb7dda01c0",
+      "frontend/widgets/OBSBasic_MainControls.cpp": "199708f59720eb4ada3f66a66f67430da919631c259d89ac00ee1aa896af9edc",
+      "frontend/widgets/OBSBasic_Preview.cpp": "1400f05622885260503bd4efd472c15c6159c6f19f21a01d91092c1b3945672d",
+      "frontend/widgets/OBSBasic_Recording.cpp": "74c9b5400161147a9dcf0c6e2c30f56e290efda50917e3a180a314ceac27b68c",
+      "frontend/widgets/OBSBasic_Transitions.cpp": "12b82c917899ccd5af5dcb724f7a7946ea4660d7a805397b532e9e241a8c263c",
+      "frontend/widgets/OBSProjector.cpp": "a9bba51a4ae81f73a88e33c32a1bcf4474b7f7288b4145320beba163a90e125a",
+      "libobs-d3d11/d3d11-rebuild.cpp": "44e3be44a2c466e355dd819f7a522c92f5cb76e52d588ac1ecdb17661925724e",
+      "libobs-d3d11/d3d11-shader.cpp": "f256385ebbd7b167fc0d9e7a47f4b59bbc5d8539ab85bdb683c5c2f8bafcf09d",
+      "libobs-d3d11/d3d11-subsystem.cpp": "5b8a5d74f6753ab6672023794f4f65ed4b3a2d34e84177854beb50aeba3c8220",
+      "libobs-d3d11/d3d11-subsystem.hpp": "31c8f90f89a97bcf0234d577d54632132813d70e82128d80df7b049a914b4eb9",
+      "libobs-d3d11/d3d11-texture2d.cpp": "431a392d6907efbdc70586719a46fc54b6ae76d2091a77ac036c5f763e7e7984",
+      "libobs-d3d11/d3d11-vertexbuffer.cpp": "85a7f36bfc6aeadf12119c6df864bfcc6a3d7a87fbf6cee27ba56a509c930391",
+      "libobs-opengl/gl-texture2d.c": "ea8c3a6ad2066326a3d01b0ff074e965a6af6540632ebf593f832bc44916116b",
+      "libobs-winrt/winrt-capture.cpp": "90762700eb887adcbb48e6020bc5ab6ecdee6b4d3111352ea0bff632e8b03c34",
+      "libobs/audio-monitoring/win32/wasapi-output.c": "8d7d2ec715c94604178368ca2fbc49a8248d35ab993e9f2d278bbf1cb4f44b24",
+      "libobs/graphics/image-file.c": "8a6be148b3b4d27b46ff7d6efa08c8c05c1d9b5887478f81fe42d1500c7f7340",
+      "libobs/obs-properties.c": "285fcf3233723da89e1ada8f51318eacab8cca408cbeb8978fcea9a1518af7fc",
+      "libobs/obs-scene.c": "55bb2532ed69865a49d79abc8299dda2d46a970ee0efbe860503791b7f7833b8",
+      "libobs/obs-source.c": "a65ae78b5c1c0df6dc554ba9661d0c3647f35c44618f8a2bcab807825a53183a",
+      "libobs/obs-video.c": "ce5ae9278a18088d488c4b75244fd379129f11b03ea96ed8f05d0d3567b01694",
+      "libobs/util/windows/window-helpers.c": "4563fa35910f2c56425a7adb43a1515c792a8725c254d59ff029db49f5123395",
+      "plugins/nv-filters/nvidia-videofx-filter.c": "ef6411e193e26797061037cb7f483af98f586f15c0e9b5f3760990c65dfc9752",
+      "plugins/obs-nvenc/data/locale/en-US.ini": "a8b90957b18f54d028d5bfe78852357852142ab75f2f71e64c94e680870c9f58",
+      "plugins/obs-nvenc/nvenc-cuda.c": "4348f9486ad06202cae9dc4a79f203235be95261fa15fdd2ddd3f63a5d637a3f",
+      "plugins/obs-nvenc/nvenc.c": "20a0545d6891366fab988f75de40f34eadc7bfa1d451123024330000dcaa826f",
+      "plugins/obs-outputs/flv-mux.c": "913bfc113b397bd1309fad523d8e7d011004ff713a60b193cc6358193391e70c",
+      "plugins/win-capture/duplicator-monitor-capture.c": "a9a7b99b88a6228bdc1e935d73769c70946919f27527187fe085762daf1ae718",
+      "plugins/win-dshow/virtualcam-module/placeholder.cpp": "70527020c0bbdd9e09f4244a3e8245458f8e4722edb8d6e5fa2733f23600e076",
+      "plugins/win-dshow/virtualcam-module/virtualcam-filter.cpp": "9fcb61b4d74233d47876a066049d7488c4ab086d0a51bf2caf149f420f01afb4",
+      "plugins/win-dshow/virtualcam-module/virtualcam-module.cpp": "42d729fd716926ee72703bbfcdec5edaa57f063a16b9bff51285da507623828f",
+      "plugins/win-dshow/win-dshow.cpp": "5f3742975bdbd49c2face5a60127a3a1ea7436c47bddc9d0e69b44cfc2649ec0",
+      "shared/bpm/bpm.c": "bbafd9b5b7f6b2e92384f1de47b20623a62f8896e80fe90300ea8f412c259849",
+      "shared/properties-view/properties-view.cpp": "fb1f9bced005df86eb3d08c28439fa0211fca82e84037fec14162c2c26140f7e",
+      "test/audio-tracks/upstream-stability.cpp": "d3bc1e5f0e28a8e4db3b32609a13961ffef396d6222b4d767ff35096765bc6ec"
+    },
+    "unchanged": [
+      "32.2.2-dodeca",
+      "12 audio mixes",
+      "bin/data/obs-plugins layout",
+      "application updates disabled",
+      "submodule revisions",
+      "dependency presets",
+      "build and release scripts"
+    ],
+    "raw_evidence": "build_windows_validation/2026-12-23/upstream-backports/",
+    "platform": "Windows 11 x64",
+    "preset": "windows-x64",
+    "configuration": "RelWithDebInfo",
+    "build_and_install_passed": true,
+    "portable_version": "OBS Studio - 32.2.2-dodeca",
+    "ctest": {
+      "passed": 5,
+      "total": 5
+    },
+    "python_tests": {
+      "passed": 4,
+      "total": 4
+    },
+    "clang_format": {
+      "version": "22.1.3",
+      "passed": true
+    },
+    "commands": {
+      "configure": {
+        "argv": [
+          "build_windows_validation/2026-09-15/venv/Lib/site-packages/cmake/data/bin/cmake.exe",
+          "--preset",
+          "windows-x64",
+          "-DENABLE_AUDIO_TRACK_TESTS=ON",
+          "-DENABLE_TEST_INPUT=ON",
+          "-DOBS_VERSION_OVERRIDE=32.2.2-dodeca",
+          "-DCMAKE_INSTALL_PREFIX=C:/Users/monun/proj/obs-studio-dodeca/build_x64/install_backports_20261223"
+        ],
+        "exit_code": 0
+      },
+      "build": {
+        "argv": [
+          "build_windows_validation/2026-09-15/venv/Lib/site-packages/cmake/data/bin/cmake.exe",
+          "--build",
+          "--preset",
+          "windows-x64",
+          "--parallel",
+          "4",
+          "--",
+          "-nodeReuse:false",
+          "-p:CL_MPCount=4"
+        ],
+        "exit_code": 0
+      },
+      "install": {
+        "argv": [
+          "build_windows_validation/2026-09-15/venv/Lib/site-packages/cmake/data/bin/cmake.exe",
+          "--install",
+          "build_x64",
+          "--config",
+          "RelWithDebInfo",
+          "--prefix",
+          "C:/Users/monun/proj/obs-studio-dodeca/build_x64/install_backports_20261223"
+        ],
+        "exit_code": 0
+      },
+      "ctest": {
+        "argv": [
+          "build_windows_validation/2026-09-15/venv/Lib/site-packages/cmake/data/bin/ctest.exe",
+          "--test-dir",
+          "build_x64",
+          "-C",
+          "RelWithDebInfo",
+          "--output-on-failure"
+        ],
+        "exit_code": 0
+      },
+      "runtime-mkv": {
+        "argv": [
+          "build_windows_validation/2026-09-15/venv/Scripts/python.exe",
+          "-B",
+          "build_windows_validation/2026-12-23/upstream-backports/runtime.py",
+          "mkv",
+          "hybrid_mp4"
+        ],
+        "exit_code": 1,
+        "note": "MKV recorded and passed media inspection; the strict replay packet-count comparison stopped the runner before the Hybrid case."
+      },
+      "inspect-mkv": {
+        "argv": [
+          "build_windows_validation/2026-09-15/venv/Scripts/python.exe",
+          "-B",
+          "build_windows_validation/2026-12-23/upstream-backports/inspect_mkv.py"
+        ],
+        "exit_code": 0
+      },
+      "runtime-hybrid": {
+        "argv": [
+          "build_windows_validation/2026-09-15/venv/Scripts/python.exe",
+          "-B",
+          "build_windows_validation/2026-12-23/upstream-backports/runtime.py",
+          "hybrid_mp4"
+        ],
+        "exit_code": 0
+      }
+    },
+    "runtime": {
+      "mkv": {
+        "files": 3,
+        "process_exit": 0,
+        "loopback_only": true,
+        "decode_names_tone_isolation_and_sync": true,
+        "continuity_passed_files": 1,
+        "replay_audio_packet_counts": {
+          "Replay tracks-2026-12-23-20-32-10.mkv": [
+            233,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232,
+            232
+          ],
+          "Replay tracks-2026-12-23-20-32-12.mkv": [
+            234,
+            233,
+            233,
+            233,
+            233,
+            233,
+            233,
+            233,
+            233,
+            233,
+            233,
+            233
+          ]
+        },
+        "recording_audio_packets_per_track": 751,
+        "recording_video_packets": 480
+      },
+      "hybrid_mp4": {
+        "files": 2,
+        "process_exit": 0,
+        "loopback_only": true,
+        "decode_names_tone_isolation_and_sync": true,
+        "continuity_passed_files": 2,
+        "audio_packets_per_track": [
+          376,
+          375
+        ],
+        "max_gap_error_ms": 0.001
+      },
+      "obs_log_memory_leaks": 2,
+      "obs_log_memory_leaks_2026_11_07_baseline": 2
+    },
+    "limits": [
+      "Both replay files show one extra trailing packet on track 1, the same replay boundary difference documented on 2026-11-07; the normal recording passed strict continuity.",
+      "The new public-copy group-name check was not run against the pre-fix code.",
+      "Hybrid MOV, profile switching, projector startup, virtual camera clients, DirectShow dialogs, NVENC GPU index errors, WGC above 60 fps, disconnected-display enumeration and 4 GiB texture paths were not exercised.",
+      "Linux was not rebuilt: libobs-opengl/gl-texture2d.c and the SA_RESTART change in frontend/obs-main.cpp are compiled only there.",
+      "macOS validation was not performed. The portable ZIP is recorded in upstream_backports_20261223_portable."
+    ]
+  },
+  "upstream_backports_20261223_portable": {
+    "date": "2026-12-23",
+    "zip": "artifacts/obs-studio-32.2.2-dodeca-windows-x64-portable-20261223-203627-172.zip",
+    "sha256_file": "artifacts/obs-studio-32.2.2-dodeca-windows-x64-portable-20261223-203627-172.zip.sha256",
+    "sha256": "4a28b840c7550065fc3383d3dc0490e81fec4a3fd8e7248a0efdd58681959b3a",
+    "bytes": 178452973,
+    "entries": 2066,
+    "install": "build_x64/portable/20261223-203627-172",
+    "build_exit_code": 0,
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "./build-portable.ps1",
+      "-Parallel",
+      "4",
+      "-CMakePath",
+      "build_windows_validation/2026-09-15/venv/Lib/site-packages/cmake/data/bin/cmake.exe"
+    ],
+    "zip_content_hashes_checked_by_build_script": true,
+    "zip_crc_check": true,
+    "sha256_sidecar_matches": true,
+    "portable_version_checked_by_build_script": "OBS Studio - 32.2.2-dodeca",
+    "layout": [
+      "bin/",
+      "data/",
+      "obs-plugins/",
+      "portable_mode.txt",
+      "Start-OBS.bat"
+    ],
+    "excludes_test_modules_pdb_updater_and_settings": true,
+    "source_sha256_same_as": "upstream_backports_20261223",
+    "build_script_sha256": "621069b2f6102435c34a8f347a8f05ded14a59f5cd67ab3a6b9706e6de842fba",
+    "raw_evidence": "build_windows_validation/2026-12-23/portable",
+    "limits": [
+      "GUI and recording checks ran on the same source in the preceding test-enabled installation; they were not repeated on the ZIP, and the archive was not extracted for a separate launch.",
+      "The previously documented replay packet boundary observation remains."
+    ]
   }
 }

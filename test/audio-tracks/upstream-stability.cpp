@@ -83,6 +83,21 @@ static void CheckSceneGroups()
 	vec2 after{};
 	obs_sceneitem_get_pos(copiedItem, &after);
 	CHECK(after.x == before.x && after.y == before.y);
+
+	/* A public copy must keep the group name instead of an "__unnamed" placeholder. */
+	OBSSceneAutoRelease publicCopy = obs_scene_duplicate(scene, "copy", OBS_SCENE_DUP_COPY);
+	CHECK(publicCopy);
+	obs_sceneitem_t *namedGroup = nullptr;
+	obs_scene_enum_items(
+		publicCopy,
+		[](obs_scene_t *, obs_sceneitem_t *item, void *param) {
+			*static_cast<obs_sceneitem_t **>(param) = item;
+			return false;
+		},
+		&namedGroup);
+	CHECK(namedGroup);
+	CHECK(std::string(obs_source_get_name(obs_sceneitem_get_source(namedGroup))).rfind("group", 0) == 0);
+	obs_source_remove(obs_scene_get_source(publicCopy));
 }
 
 int main(int argc, char **argv)
